@@ -1,0 +1,13 @@
+<div xmlns:th="http://www.thymeleaf.org">
+	<div class="category-card card shadow-lg rounded-4"> 
+		<div class="card-header category-header">
+			<i class="fa-solid fa-briefcase"></i> Danh Mục </div>
+		<div class="list-group category-list">
+			<th:block th:each="c:${cates}">
+				<a th:href="@{|/product/list?cid=${c.id}|}" class="list-group-item category-item">
+					<i class="fa-solid fa-gift"></i> <span th:text="${c.name}"></span>
+				</a>
+			</th:block>
+		</div>
+	</div>
+</div>

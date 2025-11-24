@@ -1,0 +1,161 @@
+<style>
+/* --- ADMIN PANEL & HEADER (Tùy chỉnh) --- */
+.authorizing-panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.authorizing-panel .panel-heading {
+    /* Đảm bảo style heading đồng bộ với các thiết kế khác */
+    background: linear-gradient(135deg, #3b82f6 0%, #5a67d8 100%);
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+/* --- AUTHORIZING TABLE --- */
+.auth-table {
+    margin: 0;
+    border: none;
+    background-color: white;
+}
+
+.auth-table thead.auth-header-row {
+    background-color: #f1f5f9; /* Nền xám nhạt cho header */
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.auth-table thead th {
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid #e2e8f0 !important; /* Tạo lưới rõ ràng */
+}
+
+/* Cột tên người dùng */
+.auth-table tbody .user-fullname {
+    font-weight: 600;
+    color: #2d3748;
+    background-color: #f8fafc; /* Nền nhẹ để phân biệt cột đầu tiên */
+    border-right: 2px solid #e2e8f0 !important;
+}
+
+/* Ô dữ liệu chính */
+.auth-table tbody td, .auth-table tbody th {
+    border: 1px solid #e2e8f0 !important;
+    vertical-align: middle;
+}
+
+/* Cột vai trò (đầu tiên trong header) */
+.auth-table thead th:first-child {
+    background-color: #e0e7ff; /* Nền xanh nhạt cho tiêu đề cột đầu */
+}
+
+/* --- CUSTOM CHECKBOX STYLING (Làm nổi bật ô kiểm) --- */
+.custom-checkbox {
+    display: block;
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 18px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    width: 20px; /* Định kích thước nhỏ */
+    height: 20px;
+    margin: 0 auto; /* Đặt checkbox vào giữa */
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Tạo dấu checkmark ảo */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #eee;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border 0.2s ease;
+    border: 1px solid #ccc;
+}
+
+/* Khi checkbox được check */
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: #48bb78; /* Màu xanh lá nổi bật (Success) */
+    border-color: #48bb78;
+}
+
+/* Dấu tích (√) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+/* Hiệu ứng hover cho ô kiểm */
+.custom-checkbox:hover input ~ .checkmark {
+    background-color: #ddd;
+}
+.custom-checkbox input:checked:hover ~ .checkmark {
+    background-color: #38a169;
+}
+</style>
+<div class="panel panel-default authorizing-panel">
+	<div class="panel-heading">🔐 PHÂN QUYỀN TRUY CẬP (AUTHORIZING)</div>
+	<div class="table-responsive">
+		<table class="table table-bordered auth-table">
+			<thead class="auth-header-row">
+				<tr>
+					<th>Tên Người Dùng</th>
+					<th ng-repeat="role in roles" class="text-center role-header">
+                        {{role.name}}
+                    </th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr ng-repeat="acc in admins">
+					<td class="user-fullname">{{acc.fullname}}</td>
+					<th ng-repeat="role in roles" class="text-center auth-cell">
+						<label class="custom-checkbox">
+							<input ng-checked="authority_of(acc, role)" 
+                                   ng-click="authority_changed(acc, role)" 
+                                   type="checkbox">
+							<span class="checkmark"></span>
+						</label>
+					</th>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</div>

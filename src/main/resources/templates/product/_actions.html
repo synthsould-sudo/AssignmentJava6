@@ -1,0 +1,18 @@
+<div xmlns:th="http://www.thymeleaf.org">
+	<div th:fragment="item_id(id)" class="product-actions-group">
+		
+		<button th:attr="ng-click=@{|cart.add(${id})|}" 
+				class="btn btn-danger btn-lg  mb-2 rounded-pill action-btn-primary">
+				<i class="fa-solid fa-cart-shopping me-2"></i> Thêm vào giỏ
+		</button>
+		
+		<div class="d-flex justify-content-between gap-2">
+			<button class="btn btn-outline-secondary btn-icon-only action-btn-secondary">
+				<i class="fa-regular fa-heart"></i>
+			</button>
+			<button class="btn btn-outline-secondary btn-icon-only action-btn-secondary">
+				<i class="fa-regular fa-envelope"></i>
+			</button>
+		</div>
+	</div>
+</div>

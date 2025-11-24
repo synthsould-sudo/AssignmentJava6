@@ -1,0 +1,103 @@
+<div xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/layout/index :: dynamic (~{::main})}">
+	<main class="container py-4">
+
+		<div class="row">
+
+			<div class="col-md-7 order-2 order-md-1">
+				<div class="panel panel-primary checkout-panel">
+					<div class="panel-heading">THÔNG TIN ĐẶT HÀNG</div>
+					<div class="panel-body">
+						<div class="row">
+							<div class="form-group col-sm-6">
+								<div>Người mua:</div>
+								<div class="form-control">{{$auth.user.fullname}}
+									({{$auth.user.email}})</div>
+							</div>
+							<div class="form-group col-sm-6">
+								<div>Ngày đặt:</div>
+								<div class="form-control">{{order.createDate | date :
+									'dd-MM-yyyy'}}</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="form-group col-sm-12">
+								<div>Địa chỉ giao hàng:</div>
+								<textarea ng-model="order.address" class="form-control"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="panel-footer text-right">
+						<button ng-click="order.purchase()"
+							class="btn btn-success checkout-btn-purchase">HOÀN TẤT
+							ĐẶT HÀNG</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-5 order-1 order-md-2 mb-4">
+
+				<div
+					class="card light-card shadow-lg rounded-4 mb-4 order-summary-box">
+
+					<div class="card-header order-summary-header fw-bold">Đơn
+						hàng ({{cart.count}} sản phẩm)</div>
+
+					<div class="card-body p-3">
+						<div ng-if="cart.items.length" class="order-product-list mb-3">
+							<div ng-repeat="item in cart.items"
+								class="d-flex align-items-start mb-2 order-item-row">
+								<div class="position-relative me-3">
+									<img ng-src="/assets/images/{{item.image}}" alt="{{item.name}}"
+										class="order-item-image"> <span
+										class="badge rounded-pill bg-danger product-qty-badge">
+										{{item.qty}} </span>
+								</div>
+								<div class="flex-grow-1 order-item-details">
+									<span class="d-block fw-normal order-item-name">{{item.name}}</span>
+								</div>
+								<div class="fw-bold order-item-price">{{
+									cart.amt_of(item).toLocaleString('vi-VN') }}₫</div>
+							</div>
+						</div>
+
+						<div class="input-group mb-4 coupon-box">
+							<input type="text" class="form-control"
+								placeholder="Nhập mã giảm giá" aria-label="Nhập mã giảm giá">
+							<button class="btn btn-primary coupon-apply-btn" type="button">Áp
+								dụng</button>
+						</div>
+
+						<div class="order-totals">
+							<div
+								class="d-flex justify-content-between align-items-center mb-2">
+								<span class="text-muted">Tạm tính</span> <span class="fw-normal">{{
+									cart.amount.toLocaleString('vi-VN') }}₫</span>
+							</div>
+							<div
+								class="d-flex justify-content-between align-items-center mb-2">
+								<span class="text-muted">Phí vận chuyển</span> <span
+									class="fw-normal">0 VNĐ</span>
+							</div>
+							<hr class="my-3">
+							<div
+								class="d-flex justify-content-between align-items-center fw-bold total-price-row">
+								<span>Tổng cộng</span> <span
+									class="text-primary total-price-value">{{
+									cart.amount.toLocaleString('vi-VN') }}₫</span>
+							</div>
+						</div>
+
+						<div class="d-flex justify-content-start mt-4 checkout-actions">
+							<a th:href="@{/cart/view}"
+								class="text-decoration-none back-to-cart-link"> <i
+								class="fa-solid fa-chevron-left me-1"></i> Quay về giỏ hàng
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</main>
+</div>

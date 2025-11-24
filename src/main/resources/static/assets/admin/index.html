@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Java 6 Store Administration</title>
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script
+	src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<script
+	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<script
+	src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* --- Global Reset & Base Styling --- */
+:root {
+	--color-primary: #5a67d8; /* Indigo */
+	--color-primary-light: #e0e7ff; /* Lighter Indigo for active states */
+	--color-secondary: #00bcd4; /* Cyan */
+	--color-text-dark: #2d3748; /* Dark Grey */
+	--color-text-medium: #4a5568; /* Medium Grey */
+	--color-text-light: #718096; /* Light Grey */
+	--color-background-light: #f7fafc; /* Lightest Grey */
+	--color-background-white: #ffffff;
+	--color-border: #edf2f7; /* Very Light Border */
+	--shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0
+		rgba(0, 0, 0, 0.06);
+	--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px
+		rgba(0, 0, 0, 0.06);
+	--border-radius-base: 0.5rem; /* 8px */
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI",
+		Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji", "Segoe UI Symbol";
+	background: var(--color-background-light);
+	color: var(--color-text-dark);
+	line-height: 1.6;
+	min-height: 100vh;
+	display: flex; /* Dùng flex cho body để quản lý dashboard-wrapper */
+}
+
+/* Remove default container styling from Bootstrap for full control */
+body.container {
+	max-width: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+/* --- Dashboard Wrapper (Flex Container for Sidebar + Main Content) --- */
+.dashboard-wrapper {
+	display: flex;
+	width: 100%;
+	min-height: 100vh; /* Đảm bảo wrapper chiếm toàn bộ chiều cao */
+}
+
+/* --- Sidebar --- */
+.dashboard-sidebar {
+	width: 250px; /* Chiều rộng sidebar */
+	background: var(--color-background-white);
+	border-right: 1px solid var(--color-border);
+	box-shadow: var(--shadow-md);
+	position: sticky; /* Sticky để menu luôn hiển thị */
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	flex-shrink: 0; /* Không cho sidebar bị co lại */
+	padding-bottom: 20px; /* Padding cuối sidebar */
+}
+
+.sidebar-header {
+	padding: 25px 20px;
+	border-bottom: 1px solid var(--color-border);
+	text-align: center;
+}
+
+/* --- MẪU 1: TỐI GIẢN (MINIMALIST) --- */
+.minimalist-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #2d3748; /* Màu chữ tối */
+    font-weight: 700;
+}
+
+.logo-icon-initials {
+    font-size: 24px;
+    color: #4c51bf; /* Màu nhấn chính */
+    background-color: #e0e7ff; /* Nền nhẹ nhàng */
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.logo-text-full {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.minimalist-tagline {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.app-tagline {
+	font-size: 12px;
+	color: var(--color-text-light);
+	margin-top: 5px;
+}
+
+.sidebar-nav {
+	padding: 20px 0;
+}
+
+/* Styling for _menu.html (assuming ul.nav-sidebar) */
+.sidebar-nav .nav-sidebar {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.sidebar-nav .nav-sidebar>li>a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 25px;
+	color: var(--color-text-medium);
+	text-decoration: none;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	border-left: 4px solid transparent;
+}
+
+.sidebar-nav .nav-sidebar>li>a .glyphicon {
+	font-size: 16px;
+	color: var(--color-text-light); /* Màu icon mặc định */
+}
+
+.sidebar-nav .nav-sidebar>li>a:hover {
+	background-color: var(--color-primary-light);
+	color: var(--color-text-dark);
+	border-left-color: var(--color-secondary); /* Màu khác khi hover */
+}
+
+.sidebar-nav .nav-sidebar>li.active>a, .sidebar-nav .nav-sidebar>li.active>a:hover
+	{
+	background-color: var(--color-primary-light);
+	color: var(--color-primary);
+	border-left-color: var(--color-primary);
+	font-weight: 600;
+}
+
+.sidebar-nav .nav-sidebar>li.active>a .glyphicon {
+	color: var(--color-primary); /* Icon active màu primary */
+}
+
+/* --- Main Content Area --- */
+.main-content-area {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0; /* Cho phép co lại */
+}
+
+/* --- Top Header / Navbar --- */
+.main-header {
+	background: var(--color-background-white);
+	padding: 18px 30px;
+	border-bottom: 1px solid var(--color-border);
+	box-shadow: var(--shadow-light);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.header-left .page-main-title {
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--color-text-dark);
+	margin: 0;
+}
+
+.header-right {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.user-greeting {
+	color: var(--color-text-medium);
+	font-size: 14px;
+}
+
+.btn-logout {
+	background-color: var(--color-primary);
+	color: white;
+	padding: 8px 15px;
+	border-radius: var(--border-radius-base);
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	transition: background-color 0.2s ease;
+	border: none;
+}
+
+.btn-logout:hover {
+	background-color: #4c51bf; /* Darker primary */
+	color: white;
+}
+
+.btn-logout .glyphicon {
+	font-size: 13px;
+}
+
+/* --- Page Content Area --- */
+.page-content {
+	flex-grow: 1;
+	padding: 30px;
+	background: var(--color-background-light);
+}
+
+.ng-view-container {
+	background: var(--color-background-white);
+	border-radius: var(--border-radius-base);
+	box-shadow: var(--shadow-md);
+	padding: 30px;
+	min-height: calc(100vh - 200px); /* Đảm bảo đủ chiều cao */
+	border: 1px solid var(--color-border);
+	animation: fadeIn 0.4s ease-out; /* Hiệu ứng fade khi tải nội dung */
+}
+
+/* --- Footer --- */
+.main-footer {
+	background: var(--color-background-white);
+	padding: 20px 30px;
+	border-top: 1px solid var(--color-border);
+	text-align: center;
+	color: var(--color-text-light);
+	font-size: 13px;
+	box-shadow: 0 -1px 3px 0 rgba(0, 0, 0, 0.05), 0 -1px 2px 0
+		rgba(0, 0, 0, 0.03);
+}
+
+/* --- Bootstrap Overrides (Nút, Tab, Panel) --- */
+
+/* Tabs */
+.nav-tabs {
+	border-bottom: 2px solid var(--color-border);
+	margin-bottom: 25px;
+}
+
+.nav-tabs>li>a {
+	color: var(--color-text-medium);
+	border: none !important;
+	padding: 10px 18px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	border-radius: var(--border-radius-base) var(--border-radius-base) 0 0
+		!important;
+}
+
+.nav-tabs>li>a:hover {
+	color: var(--color-text-dark);
+	background-color: var(--color-background-light) !important;
+}
+
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:hover, .nav-tabs>li.active>a:focus
+	{
+	color: var(--color-primary) !important;
+	border: none !important;
+	border-bottom: 3px solid var(--color-primary) !important;
+	background-color: var(--color-background-white) !important;
+	font-weight: 600;
+}
+
+/* Panels */
+.panel {
+	border: 1px solid var(--color-border);
+	border-radius: var(--border-radius-base);
+	box-shadow: var(--shadow-light);
+	margin-bottom: 20px;
+}
+
+.panel-heading {
+	background-color: var(--color-background-white);
+	border-bottom: 1px solid var(--color-border);
+	padding: 15px 20px;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--color-text-dark);
+	border-radius: var(--border-radius-base) var(--border-radius-base) 0 0;
+}
+
+/* Buttons */
+.btn {
+	border-radius: var(--border-radius-base);
+	font-weight: 500;
+	padding: 8px 15px;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background-color: var(--color-primary);
+	border-color: var(--color-primary);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+	background-color: #4c51bf;
+	border-color: #4c51bf;
+}
+
+.btn-success {
+	background-color: #48bb78; /* Green */
+	border-color: #48bb78;
+}
+
+.btn-success:hover, .btn-success:focus {
+	background-color: #38a169;
+	border-color: #38a169;
+}
+
+.btn-warning {
+	background-color: #ecc94b; /* Yellow */
+	border-color: #ecc94b;
+	color: var(--color-text-dark);
+}
+
+.btn-warning:hover, .btn-warning:focus {
+	background-color: #d69e2e;
+	border-color: #d69e2e;
+	color: var(--color-text-dark);
+}
+
+.btn-danger {
+	background-color: #f56565; /* Red */
+	border-color: #f56565;
+}
+
+.btn-danger:hover, .btn-danger:focus {
+	background-color: #e53e3e;
+	border-color: #e53e3e;
+}
+
+.btn-info {
+	background-color: #4299e1; /* Light Blue */
+	border-color: #4299e1;
+}
+
+.btn-info:hover, .btn-info:focus {
+	background-color: #3182ce;
+	border-color: #3182ce;
+}
+
+.form-control {
+	border-radius: var(--border-radius-base);
+	border-color: var(--color-border);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.form-control:focus {
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(90, 103, 216, 0.2);
+	/* Light primary shadow */
+}
+
+/* Table styling for better look */
+.table {
+	border-radius: var(--border-radius-base);
+	overflow: hidden; /* Để bo góc cho table */
+	border: 1px solid var(--color-border);
+}
+
+.table>thead>tr>th {
+	background-color: var(--color-background-light);
+	color: var(--color-text-dark);
+	font-weight: 600;
+	border-bottom: 2px solid var(--color-border);
+	padding: 12px 15px;
+	text-transform: uppercase;
+	font-size: 13px;
+}
+
+.table>tbody>tr>td {
+	padding: 12px 15px;
+	border-top: 1px solid var(--color-border);
+	vertical-align: middle;
+}
+
+.table-hover>tbody>tr:hover {
+	background-color: var(--color-primary-light);
+}
+
+@media ( max-width : 768px) {
+	.dashboard-wrapper {
+		flex-direction: column;
+	}
+	.dashboard-sidebar {
+		width: 100%;
+		height: auto;
+		position: relative;
+		box-shadow: var(--shadow-light);
+	}
+	.main-content-area {
+		margin-left: 0;
+	}
+	.main-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 10px;
+	}
+	.header-right {
+		width: 100%;
+		justify-content: space-between;
+	}
+	.page-content {
+		padding: 15px;
+	}
+	.ng-view-container {
+		padding: 20px;
+		min-height: auto;
+	}
+	.main-footer {
+		padding: 15px;
+	}
+}
+</style>
+</head>
+<body ng-app="app">
+	<div class="dashboard-wrapper">
+		<aside class="dashboard-sidebar">
+			<div class="sidebar-header">
+				<a href="/" class="brand-logo minimalist-logo"> <span
+					class="logo-icon-initials">J6</span> <span class="logo-text-full">STORE
+						ADMIN</span>
+				</a>
+				<p class="app-tagline minimalist-tagline">Quản Lý Giao Dịch & Hệ
+					Thống</p>
+			</div>
+			<nav class="sidebar-nav">
+				<div ng-include="'/assets/admin/_menu.html'"></div>
+			</nav>
+		</aside>
+
+		<div class="main-content-area">
+			<nav class="main-header">
+				<div class="header-left">
+					<h1 class="page-main-title">Website Administration</h1>
+				</div>
+				<div class="header-right">
+					<span class="user-greeting"
+						style="font-size: 16px; font-weight: 600; color: #5a67d8; /* Màu xanh/tím nổi bật */ margin-right: 15px; padding: 5px 10px; border-radius: 4px; background-color: #e0e7ff;">
+						Xin Chào {{$root.currentUser.fullName ||
+						$root.currentUser.fullname}} </span> <a href="/security/logoff"
+						class="btn btn-logout"> <span
+						class="glyphicon glyphicon-log-out"></span> Đăng Xuất
+					</a>
+				</div>
+			</nav>
+
+			<div class="page-content">
+				<main>
+					<div ng-view class="ng-view-container"></div>
+				</main>
+			</div>
+
+			<footer class="main-footer">
+				<div class="container-fluid">
+					<p>FPT Polytechnic &copy; 2021. All rights reserved.</p>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<script src="/assets/admin/js/admin-app.js"></script>
+	<script src="/assets/admin/js/product-ctrl.js"></script>
+	<script src="/assets/admin/js/authority-ctrl.js"></script>
+		<script src="/assets/admin/js/category-ctrl.js"></script>
+	
+</body>
+</html>

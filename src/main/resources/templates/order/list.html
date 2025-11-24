@@ -1,0 +1,43 @@
+<div xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/layout/index :: dynamic (~{::main})}">
+	<main>
+		<div class="card dark-card shadow-lg rounded-4">
+
+			<div class="card-header dark-header text-uppercase fw-bold fs-5">
+				<i class="fa-solid fa-receipt me-2"></i> Lịch Sử Mua Hàng
+			</div>
+
+			<div class="card-body p-4">
+				<table class="table table-hover table-striped table-borderless">
+					<thead>
+						<tr>
+							<th class="text-center">STT</th>
+						
+							<th class="text-center">Mã Đơn Hàng</th>
+							<th class="text-center">Ngày Đặt</th>
+							<th class="text-center">Địa Chỉ Giao Hàng</th>
+
+							<th class="text-center">Thao tác</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="order, state: ${orders}">
+							<td class="text-center">[[${state.index} + 1]]</td>
+							
+
+							<td class="text-center">[[${order.id}]]</td>
+							<td class="text-center">[[${#dates.format(order.createDate,
+								'dd MMM yyyy')}]]</td>
+							<td class="text-center">[[${order.address}]]</td>
+							<td class="text-center"><a
+								th:href="@{|/order/detail/${order.id}|}"
+								class="btn btn-sm btn-outline-info order-detail-btn"> <i
+									class="fa-solid fa-search"></i> View
+							</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+</div>

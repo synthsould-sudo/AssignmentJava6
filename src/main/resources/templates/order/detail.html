@@ -1,0 +1,83 @@
+<div xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/layout/index :: dynamic (~{::main})}">
+	<main th:object="${order}">
+
+		<div class="card light-card shadow-sm rounded-4 mb-4">
+
+			<div class="card-header category-header text-uppercase fw-bold">
+				<i class="fa-solid fa-receipt me-2"></i> THÔNG TIN ĐƠN HÀNG
+			</div>
+
+			<div class="card-body">
+				<div class="row">
+					<div class="mb-3 col-md-4">
+						<label class="form-label fw-bold">Mã Đơn Hàng:</label> <input
+							th:field="*{id}" class="form-control" readonly>
+					</div>
+
+					<div class="mb-3 col-md-4">
+						<label class="form-label fw-bold">Người Mua:</label> <input
+							th:field="*{account.username}" class="form-control" readonly>
+					</div>
+
+					<div class="mb-3 col-md-4">
+						<label class="form-label fw-bold">Ngày Mua:</label> <input
+							th:field="*{createDate}" class="form-control" readonly>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="mb-3 col-md-12">
+						<label class="form-label fw-bold">Địa Chỉ Giao Hàng:</label>
+						<textarea th:field="*{address}" class="form-control" readonly
+							rows="3"></textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="card light-card shadow-sm rounded-4">
+
+			<div class="card-header category-header text-uppercase fw-bold">
+				<i class="fa-solid fa-list-ul me-2"></i> ORDER LINES
+			</div>
+
+			<div class="card-body p-0">
+				<table class="table table-hover table-striped table-borderless mb-0">
+					<thead>
+						<tr  class="text-center">
+							<th >STT</th>
+							<th>Ảnh Sản phẩm</th>
+							<th>Tên Sản Phẩm</th>
+							<th>Giá tiền</th>
+							<th>Số Lượng</th>
+							<th>Tổng Tiền</th>
+						</tr>
+					</thead>
+					<tbody  class="text-center">
+						<tr th:each="detail: *{orderDetails}">
+
+							<td th:text="${detail.product.id}"></td>
+							<td class="text-center">
+            <img th:src="@{/assets/images/{img}(img=${detail.product.image})}"
+                 th:alt="${detail.product.name}"
+                 class="cart-image" style="width: 134px; height: 55px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);"> 
+        </td>
+							<td th:text="${detail.product.name}"></td>
+
+							<td class="text-danger fw-bold"
+								th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + ' VND'"></td>
+
+							<td th:text="${detail.quantity}"></td>
+
+							<td class="text-danger fw-bold"
+								th:text="${#numbers.formatDecimal(detail.price * detail.quantity, 0, 'COMMA', 0, 'POINT')} + ' VND'"></td>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</main>
+</div>

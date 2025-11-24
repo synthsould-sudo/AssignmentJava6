@@ -1,0 +1,1010 @@
+/* === 0. GLOBAL & FONT SETUP === */
+body {
+    font-family: 'Poppins', sans-serif; /* Áp dụng font mới */
+    background-color: #f8f9fa; /* Nền xám nhẹ cho Card trắng nổi bật */
+}
+
+a {
+    text-decoration: none;
+}
+
+/* === 1. NAVBAR (_menu.html) - Giữ CSS Custom của bạn === */
+
+.main-navbar {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bóng đổ nhẹ hơn */
+    padding: 0;
+    border-bottom: none; /* Bỏ viền dưới */
+}
+
+.main-navbar .container-fluid {
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav.main-nav-list {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    align-items: center;
+    margin: 0;
+}
+
+.nav.main-nav-list li, .user-info-list li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.nav.main-nav-list li a, .user-info-list li a {
+    color: #333;
+    text-decoration: none;
+    padding: 0 20px; /* Giảm padding */
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: relative;
+}
+
+.nav.main-nav-list li a::after, .user-info-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #FF5722; /* Màu Cam/Đỏ mới */
+    transition: width 0.3s ease;
+}
+
+.nav.main-nav-list li a:hover, .user-info-list li a:hover {
+    color: #FF5722;
+}
+
+.nav.main-nav-list li a:hover::after, .user-info-list li a:hover::after {
+    width: 100%;
+}
+
+.user-info-list {
+    margin-left: auto !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) { /* Cho mobile/tablet */
+    .main-navbar .container-fluid {
+        padding: 0 15px;
+    }
+    .nav.main-nav-list {
+        display: none; /* Ẩn menu chính trên mobile (cần thêm BS Toggler nếu muốn hiện) */
+    }
+}
+
+
+/* === 2. CATEGORY CARD (_category.html) - Giữ CSS Custom Gradient === */
+.category-card {
+    border: none !important;
+    background: white;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin: 0 !important;
+    transition: box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+	box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+}
+
+.category-card .category-header { /* Thay .panel-heading cũ */
+	background:orange;
+	border: none !important;
+	padding: 18px 24px !important;
+	color: white !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.5px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	text-transform: uppercase;
+}
+.category-card .category-header i { /* Icon mới */
+    font-size: 18px;
+	color: white;
+	opacity: 0.95;
+}
+
+.category-card .category-list { /* Thay .list-group cũ */
+	border: none !important;
+	margin: 0 !important;
+	background: white;
+	padding: 8px;
+}
+
+.category-card .category-item { /* Thay .list-group-item cũ */
+	border: none !important;
+	padding: 14px 16px !important;
+	color: #2c3e50 !important;
+	background: white !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+	cursor: pointer;
+	position: relative;
+	margin-bottom: 6px;
+	border-radius: 8px !important;
+	overflow: hidden;
+}
+
+.category-card .category-item i { /* Icon mới */
+	font-size: 16px;
+	color: #667eea;
+	min-width: 24px;
+	text-align: center;
+	transition: all 0.35s ease;
+}
+
+.category-card .category-item:hover {
+	background: orange !important;
+	color: white !important;
+	padding-left: 20px !important;
+	transform: translateX(4px);
+}
+
+.category-card .category-item:hover i {
+	color: #667eea;
+	transform: scale(1.15) rotate(5deg);
+}
+
+
+/* === 3. CART WIDGET (_cart-info.html) - Đồng bộ màu sắc === */
+.cart-widget-card {
+    border-radius: 12px !important;
+    background: #fff;
+    transition: all 0.3s ease;
+    border: 1px solid transparent !important;
+}
+
+.cart-widget-card .cart-icon-wrapper {
+    width: 60px; height: 60px;
+    background: #f0f3ff; /* Nền tím nhạt */
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: #667eea; /* Màu tím */
+    transition: all 0.3s ease;
+}
+
+.cart-widget-card .cart-link-btn {
+    padding: 10px 0;
+    width: 100%;
+}
+
+.cart-widget-card .cart-text {
+    font-size: 1rem;
+    color: #333;
+}
+
+.cart-widget-card .cart-amount {
+    color: #FF5722 !important; /* Giá tiền dùng màu đỏ/cam nổi bật */
+}
+
+/* Hover Effect */
+.cart-widget-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+    border-color: #667eea !important;
+}
+
+
+/* === 4. PRODUCT CARD (list.html) === */
+.product-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    background: white;
+    /* Loại bỏ border-0 */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.15)!important;
+}
+
+/* === 4. PRODUCT CARD (list.html) - Cập nhật ảnh === */
+
+/* Vùng chứa ảnh - Đã có height cố định */
+.card-img-wrapper {
+    height: 200px; 
+    /* ... các thuộc tính khác ... */
+    padding: 0;
+}
+
+/* Thẻ IMG - Đảm bảo nó tuân thủ kích thước 100% */
+/* Trong site-style.css, phần 4. PRODUCT CARD */
+.card-img-top {
+    max-width: 100%; 
+    max-height: 100%; 
+    width: 100%; /* ĐÃ SỬA: Ép width 100% */
+    height: 100%; /* ĐÃ SỬA: Ép height 100% */
+    
+    object-fit: cover; /* THAY ĐỔI LỚN: Phủ kín khung (có thể cắt ảnh) */
+    
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.1); /* Hiệu ứng Zoom ảnh khi hover */
+}
+
+.product-card .product-price {
+    /* Đã được đặt màu đỏ/cam trong HTML */
+}
+/* === 5. PRODUCT ACTIONS (_actions.html) === */
+
+/* Định dạng nút chính (Add to Cart) */
+.action-btn-primary {
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+.action-btn-primary:hover {
+    background-color: #d9534f !important; /* Màu đậm hơn khi hover */
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Định dạng nút phụ (Wishlist, Email) */
+.action-btn-secondary {
+    flex-grow: 1; /* Chia đều không gian giữa 2 nút */
+    padding: 0.5rem;
+    border-radius: 50rem; /* Hình tròn */
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+.action-btn-secondary:hover {
+    background-color: #667eea; /* Dùng màu tím chủ đạo khi hover */
+    color: white;
+    border-color: #667eea;
+}
+/* === 0. GLOBAL & FONT SETUP (LIGHT MODE) === */
+
+
+a {
+    text-decoration: none;
+}
+
+/* === 1. NAVBAR (_menu.html) - Quay lại nền trắng === */
+
+.main-navbar {
+    background: white !important; /* Nền trắng */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+    padding: 0;
+    border-bottom: none;
+}
+
+.main-navbar a {
+    color: #333 !important; /* Chữ màu tối */
+}
+/* ... Giữ nguyên phần hiệu ứng hover (màu cam/đỏ) ... */
+
+/* === 2. CATEGORY CARD & CART WIDGET (LIGHT MODE) === */
+/* Đảm bảo chúng không bị ảnh hưởng bởi màu nền tối */
+.category-card, .cart-widget-card {
+    background-color: #ffffff !important; 
+    border: none !important;
+}
+
+
+.dark-card {
+    background-color: #ffffff !important;
+    border: 1px solid #dee2e6 !important; /* Viền sáng */
+    color: #333 !important;
+}
+.dark-header {
+    /* Giữ nguyên màu gradient tím/xanh cho tiêu đề Card/Sidebar */
+    background: orange;
+    color: white !important;
+    border-bottom: none !important;
+}
+.dark-header i {
+    color: white !important;
+}
+
+.order-detail-btn {
+    color: #0d6efd !important; /* Dùng màu xanh dương tiêu chuẩn */
+    border-color: #0d6efd !important;
+}
+.order-detail-btn:hover {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+/* === LOGIN FORM STYLES === */
+
+/* Căn giữa form trên trang */
+main form.login-form-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px; /* Khoảng cách từ Navbar */
+    max-width: 100%;
+}
+
+/* Định nghĩa kích thước và bóng đổ cho Card Form */
+.login-form-card .card {
+    max-width: 500px; /* Giới hạn chiều rộng của form */
+    width: 100%;
+}
+
+/* Định dạng tiêu đề */
+.login-form-card .card-header {
+    font-size: 1.25rem !important;
+    padding: 1.25rem !important;
+}
+
+/* Định dạng Input */
+.login-form-card .form-control-lg {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s;
+}
+
+.login-form-card .form-control-lg:focus {
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25); /* Shadow màu tím */
+    border-color: #667eea;
+}
+
+/* Định dạng nút Login */
+.login-btn {
+    background:o; /* Màu gradient */
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 30px;
+    border-radius: 50rem !important; /* Bo tròn pill */
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Định dạng Footer */
+.login-form-card .card-footer {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    padding: 1rem 1.5rem;
+} /* --- Thiết kế chung cho Giỏ hàng --- */
+.light-card {
+    border: none;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.light-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Hơi nổi lên khi hover */
+}
+
+/* --- Tiêu đề Giỏ hàng --- */
+.category-header {
+    background-color: orange; /* Nền nhẹ */
+    color: white; /* Màu chữ xanh dương chính */
+    border-bottom: 2px solid #0d6efd;
+    padding: 1rem 1.5rem;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+
+/* --- Hình ảnh sản phẩm trong giỏ --- */
+.cart-image {
+    width: 60px; /* Kích thước nhỏ gọn */
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px; /* Bo góc nhẹ */
+    border: 1px solid #dee2e6;
+    transition: transform 0.2s;
+}
+
+.cart-image:hover {
+    transform: scale(1.05);
+}
+
+/* --- Bảng sản phẩm --- */
+.table th, .table td {
+    padding: 12px; /* Thêm khoảng đệm cho bảng */
+    border-color: #f1f1f1; /* Đường kẻ mờ hơn */
+}
+
+.table thead th {
+    background-color: #e9ecef; /* Nền xám nhạt cho tiêu đề cột */
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa; /* Hiệu ứng hover nhẹ trên dòng */
+}
+
+/* --- Cột số tiền (Đơn giá, Thành tiền) --- */
+.table .text-danger.fw-bold {
+    color: #dc3545 !important; /* Màu đỏ nổi bật */
+    font-size: 1.1rem;
+}
+
+/* --- Ô điều khiển số lượng (Quantity Control) --- */
+
+/* Container cha: Tương đương với style="display: flex; align-items: center; justify-content: center; gap: 4px;" */
+.quantity-control-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px; 
+    /* Giới hạn chiều rộng để căn giữa đẹp hơn */
+    max-width: 150px; 
+    margin: 0 auto;
+}
+
+/* Các nút Tăng/Giảm: Tương đương với style="padding: 4px 8px; font-size: 0.9rem;" */
+.qty-btn-inline {
+    padding: 4px 8px; 
+    font-size: 0.9rem;
+    
+    /* Thêm các style khác để nút trông đẹp hơn */
+    cursor: pointer;
+    background-color: #f0f0f0; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    line-height: 1; /* Căn giữa icon */
+    height: 32px; /* Chiều cao đồng bộ */
+    transition: background-color 0.2s;
+}
+
+.qty-btn-inline:hover {
+    background-color: #e0e0e0;
+}
+
+/* Ô nhập số lượng: Tương đương với style="width: 60px; text-align: center; font-size: 0.95rem; padding: 4px; border-radius: 4px; border: 1px solid #ccc;" */
+.qty-input-box {
+    width: 60px; 
+    text-align: center; 
+    font-size: 0.95rem; 
+    padding: 4px; 
+    border-radius: 4px; 
+    border: 1px solid #ccc;
+    
+    /* Quan trọng để đảm bảo số hiển thị rõ ràng */
+    box-sizing: border-box; 
+    height: 32px; /* Chiều cao đồng bộ với nút */
+    color: #333;
+} 
+/* --- Card Footer (Tổng cộng và Nút) --- */
+.card-footer {
+    background-color: #ffffff;
+    border-top: 2px solid #e9ecef;
+}
+
+.card-footer h4 {
+    font-size: 1.5rem;
+}
+
+.card-footer .text-success {
+    color: #198754 !important; /* Màu xanh lá đậm cho tổng tiền */
+    font-size: 1.75rem; /* Tổng tiền to và rõ ràng */
+    font-weight: 700;
+}
+
+.checkout-btn {
+    background-color: #ffc107; /* Màu vàng nổi bật */
+    border-color: #ffc107;
+    color: #343a40; /* Chữ đen để dễ đọc */
+    font-weight: bold;
+    padding: 10px 20px;
+    transition: background-color 0.2s;
+}
+
+.checkout-btn:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+}
+
+/* --- Giỏ hàng trống --- */
+.card-body.text-center.py-5 i {
+    color: #6c757d !important; /* Màu xám cho icon giỏ trống */
+}
+/* --- Thiết kế chung cho Panel Đặt hàng --- */
+.panel {
+    border: 1px solid #dee2e6; /* Border nhẹ */
+    border-radius: 0.5rem; /* Bo góc */
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bóng nhẹ */
+    background-color: #ffffff;
+}
+
+/* --- Tiêu đề Panel --- */
+.panel-primary > .panel-heading {
+    background-color: #0d6efd; /* Màu xanh dương chủ đạo */
+    color: white;
+    padding: 1rem 1.5rem;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: none; /* Bỏ border mặc định */
+}
+
+/* --- Nội dung Panel Body --- */
+.panel-body {
+    padding: 1.5rem;
+}
+
+.panel-body .row {
+    margin-bottom: 1rem;
+}
+
+/* --- Nhãn (Label) cho các trường form --- */
+.form-group > div:first-child {
+    font-weight: 600; /* Nhãn in đậm */
+    color: #343a40;
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+/* --- Trường hiển thị thông tin không chỉnh sửa (Purchaser, Order Date) --- */
+.form-control {
+    border-radius: 0.3rem;
+    border: 1px solid #ced4da;
+    padding: 0.75rem 1rem;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+    line-height: 1.5;
+    background-color: #f8f9fa; /* Nền xám nhạt */
+    color: #495057;
+}
+
+/* --- Ô nhập Địa chỉ (Textarea) --- */
+textarea.form-control {
+    resize: vertical; /* Chỉ cho phép kéo dãn theo chiều dọc */
+    min-height: 100px;
+}
+
+/* --- Panel Footer (Khu vực nút) --- */
+.panel-footer {
+    background-color: #f8f9fa; /* Nền nhẹ cho footer */
+    border-top: 1px solid #dee2e6;
+    padding: 1rem 1.5rem;
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+/* --- Nút Mua hàng (Purchase) --- */
+.btn-success {
+    background-color: #28a745; /* Màu xanh lá cây nổi bật */
+    border-color: #28a745;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+    border-color: #1c7430;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3); /* Bóng khi hover */
+}/* --- Khối tổng thể Tóm tắt Đơn hàng --- */
+.order-summary-box {
+    border: none;
+    background-color: #f8f8f8; /* Nền xám nhạt bao phủ toàn bộ khối */
+    box-shadow: none; 
+}
+
+/* Tiêu đề "Đơn hàng (X sản phẩm)" */
+.order-summary-header {
+    background-color: #ffffff; 
+    font-size: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+/* --- Danh sách Sản phẩm (order-product-list) --- */
+.order-product-list {
+    padding-bottom: 1rem;
+}
+
+.order-item-row {
+    padding-bottom: 8px;
+    padding-top: 8px;
+    align-items: center !important; 
+}
+
+.order-item-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.order-item-name {
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.order-item-price {
+    font-size: 1rem;
+    color: #333; 
+    font-weight: 600 !important;
+}
+
+/* --- Mã giảm giá (coupon-box) --- */
+.coupon-box .form-control {
+    border-radius: 4px 0 0 4px !important;
+    height: 40px;
+    background-color: #ffffff; /* Nền trắng cho ô nhập */
+}
+
+.coupon-apply-btn {
+    background-color: #5bc0de; 
+    border-color: #5bc0de;
+    color: white;
+    font-weight: 600;
+    border-radius: 0 4px 4px 0 !important;
+    height: 40px;
+}
+
+/* --- Tổng kết tiền tệ (order-totals) --- */
+.order-totals {
+    font-size: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0; /* Đường kẻ ngang phân chia */
+}
+
+.total-price-row {
+    font-size: 1.15rem;
+}
+
+.total-price-value {
+    color: #0d6efd !important; 
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* --- Nút Quay về giỏ hàng (back-to-cart-link) --- */
+.back-to-cart-link {
+    color: #0d6efd !important;
+    font-size: 0.95rem;
+}/* --- Khối tổng thể Tóm tắt Đơn hàng --- */
+.order-summary-box {
+    border: none;
+    background-color: #f8f8f8; /* Nền xám nhạt bao phủ toàn bộ khối */
+    box-shadow: none; 
+}
+
+/* Tiêu đề "Đơn hàng (X sản phẩm)" */
+.order-summary-header {
+    background-color: #ffffff; 
+    font-size: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+/* --- Danh sách Sản phẩm (order-product-list) --- */
+.order-product-list {
+    padding-bottom: 1rem;
+}
+
+.order-item-row {
+    padding-bottom: 8px;
+    padding-top: 8px;
+    align-items: center !important; 
+}
+
+.order-item-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.order-item-name {
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.order-item-price {
+    font-size: 1rem;
+    color: #333; 
+    font-weight: 600 !important;
+}
+
+/* --- Mã giảm giá (coupon-box) --- */
+.coupon-box .form-control {
+    border-radius: 4px 0 0 4px !important;
+    height: 40px;
+    background-color: #ffffff; /* Nền trắng cho ô nhập */
+}
+
+.coupon-apply-btn {
+    background-color: #5bc0de; 
+    border-color: #5bc0de;
+    color: white;
+    font-weight: 600;
+    border-radius: 0 4px 4px 0 !important;
+    height: 40px;
+}
+
+/* --- Tổng kết tiền tệ (order-totals) --- */
+.order-totals {
+    font-size: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0; /* Đường kẻ ngang phân chia */
+}
+
+.total-price-row {
+    font-size: 1.15rem;
+}
+
+.total-price-value {
+    color: #0d6efd !important; 
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* --- Nút Quay về giỏ hàng (back-to-cart-link) --- */
+.back-to-cart-link {
+    color: #0d6efd !important;
+    font-size: 0.95rem;
+}
+/* --- CSS Cho Badge Số Lượng Sản Phẩm --- */
+.product-qty-badge {
+    /* Định vị tuyệt đối so với div cha (.position-relative) */
+    position: absolute; 
+    
+    /* Đẩy lên góc trên bên phải */
+    top: -5px;      /* Điều chỉnh để nhô lên trên */
+    right: -5px;    /* Điều chỉnh để nhô ra bên phải */
+    
+    /* Làm badge nổi bật */
+    background-color: #dc3545 !important; /* Màu đỏ */
+    color: white;
+    
+    /* Kích thước và font chữ */
+    font-size: 0.75rem; /* Kích thước chữ nhỏ */
+    padding: 0.3em 0.5em; /* Padding để badge có hình tròn/oval đẹp */
+    z-index: 10; /* Đảm bảo badge nằm trên ảnh */
+    
+    /* Đảm bảo hình tròn hoàn hảo (quan trọng) */
+    border-radius: 50%; 
+    min-width: 20px; /* Đảm bảo độ rộng tối thiểu */
+    text-align: center;
+}/* ========================================================= */
+/* I. THIẾT LẬP CHUNG & CONTAINER */
+/* ========================================================= */
+.poly-item-detail {
+    background-color: #f0f2f5; /* Nền trang nhẹ nhàng, hiện đại */
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+}
+
+.product-main-info {
+    padding-top: 20px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+/* ========================================================= */
+/* II. CỘT HÌNH ẢNH */
+/* ========================================================= */
+.product-image-card {
+    min-height: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.product-main-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: transform 0.4s ease-in-out;
+}
+
+.product-main-img:hover {
+    transform: scale(1.05);
+}
+
+/* ========================================================= */
+/* III. CỘT THÔNG TIN & HÀNH ĐỘNG */
+/* ========================================================= */
+.product-info-card {
+    background-color: #ffffff;
+    padding: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Tên sản phẩm */
+.product-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 0.5rem;
+}
+
+/* Giá sản phẩm */
+.product-price-block {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem !important;
+}
+
+.product-price {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #dc3545; /* Màu đỏ nổi bật cho giá */
+    display: block;
+}
+
+/* Metadata (Danh mục, Ngày tạo) */
+.product-metadata {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.product-metadata li {
+    padding: 5px 0;
+}
+
+.product-metadata li .fw-bold {
+    color: #343a40;
+}
+
+/* Nút hành động */
+.product-actions .btn {
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    border-radius: 50px; 
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.product-actions .btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.product-actions .btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0b5ed7;
+}
+
+/* ========================================================= */
+/* IV. HÀNG CÙNG LOẠI */
+/* ========================================================= */
+.product-related {
+    margin-top: 20px;
+}
+
+.related-products-card {
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #ffc107; /* Đường kẻ vàng nổi bật */
+}
+
+.related-header {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #343a40;
+    background-color: #fffaf0; 
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* --- LƯỚI CUỘN NGANG --- */
+.related-scroll-container {
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    padding-bottom: 20px; 
+}
+
+/* Ẩn thanh cuộn mặc định (Tùy chọn) */
+.related-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+.related-scroll-container {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.related-products-grid {
+    display: flex; 
+    flex-wrap: nowrap; 
+    gap: 15px; 
+    padding: 15px 0;
+}
+
+/* Wrapper cho từng sản phẩm */
+.related-product-wrapper {
+    flex-shrink: 0; 
+    width: 250px; /* Chiều rộng cố định cho mỗi thẻ */
+    padding: 0 !important;
+}
+
+/* --- THẺ SẢN PHẨM RIÊNG LẺ --- */
+.related-product-item {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #f0f0f0;
+    overflow: hidden; 
+}
+
+.related-product-item:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    border-color: #0d6efd;
+}
+
+.related-product-item a {
+    text-decoration: none;
+}
+
+.related-product-img {
+    height: 150px; 
+    object-fit: cover;
+    padding: 10px;
+}
+
+.related-product-name {
+    font-size: 0.95rem;
+    height: 40px; 
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    margin-bottom: 0.5rem;
+    color: #343a40;
+    font-weight: 500;
+}
+
+.related-product-price {
+    font-size: 1.1rem;
+    color: #dc3545; 
+    margin-bottom: 0.75rem;
+}
+
+.related-product-item .btn-outline-primary {
+    border-radius: 50px;
+    font-weight: 600;
+}
+/* Tùy chỉnh chiều cao cho Carousel */
+#carouselExampleCaptions .carousel-inner {
+    max-height: 600px; /* Điều chỉnh chiều cao mong muốn của bạn tại đây */
+    overflow: hidden; /* Đảm bảo nội dung thừa bị cắt */
+}
+
+#carouselExampleCaptions .carousel-item img {
+    height: 600px; /* Đảm bảo hình ảnh chiếm đúng chiều cao của container */
+    object-fit: cover; /* Cắt ảnh để vừa với khung mà không bị méo */
+}
+
+/* Điều chỉnh lại vị trí của caption nếu cần */
+#carouselExampleCaptions .carousel-caption {
+    padding-bottom: 1.25rem; /* Điều chỉnh khoảng cách từ đáy */
+    bottom: 10%; /* Hoặc một giá trị phần trăm khác để di chuyển caption lên/xuống */
+}

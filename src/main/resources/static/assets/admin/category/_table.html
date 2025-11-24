@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi" ng-app="app" ng-controller="category-list-ctrl"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách Danh mục</title>
+
+    <style>
+        /* ... (Toàn bộ CSS bạn đã cung cấp giữ nguyên ở đây) ... */
+        /* Bổ sung CSS cho nút thao tác trong bảng */
+        .btn-action {
+            padding: 4px 8px; 
+            border-radius: 4px; 
+            font-size: 14px; 
+            text-decoration: none;
+            color: white;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+        .btn-action:hover {
+            opacity: 0.85;
+        }
+        .btn-edit {
+            background: #f0ad4e; /* Màu Vàng */
+        }
+        .btn-delete {
+            background: #d9534f; /* Màu Đỏ */
+        }
+        .panel-heading-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="panel panel-default" ng-if="categories">
+        <div class="panel-heading">
+            <div class="panel-heading-content">
+                <span>DANH SÁCH DANH MỤC</span> 
+                
+                <button ng-click="create()" class="btn btn-primary">
+                    <b class="glyphicon glyphicon-plus"></b> Thêm Mới
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-condensed">
+                <thead class="text-center">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Ngày Tạo</th>
+                        <th>Ngày Cập Nhật</th>
+                        <th class="text-end">Thao Tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr ng-repeat="item in pager.items">
+                        <td><strong>{{item.id}}</strong></td>
+                        <td>{{item.name}}</td>
+                        <td>{{item.createdAt | date:'dd/MM/yyyy HH:mm'}}</td>
+                        <td>{{item.updatedAt | date:'dd/MM/yyyy HH:mm'}}</td>
+
+                        <td>
+                            <div style="display: flex; gap: 6px; justify-content: center;">
+                                <a ng-click="edit(item)" href="" class="btn-action btn-edit">✏️</a> 
+                                <a ng-click="delete(item)" href="" class="btn-action btn-delete">🗑️</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel-footer text-center">
+            <button ng-click="pager.first()" class="btn btn-danger">⏮️</button>
+            <button ng-click="pager.prev()" class="btn btn-warning">◀️</button>
+            <button class="btn btn-primary">{{pager.page + 1}} /
+                {{pager.count}}</button>
+            <button ng-click="pager.next()" class="btn btn-warning">▶️</button>
+            <button ng-click="pager.last()" class="btn btn-danger">⏭️</button>
+        </div>
+    </div>
+    
+    </body>
+</html>

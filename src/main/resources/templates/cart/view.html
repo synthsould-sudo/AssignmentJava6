@@ -1,0 +1,98 @@
+
+<div xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/layout/index :: dynamic (~{::main})}">
+	<main>
+		<div class="card light-card shadow-lg rounded-4 mb-4"
+			th:fragment="cart_frag">
+
+			<div class="card-header category-header text-uppercase fw-bold">
+				<i class="fa-solid fa-cart-shopping me-2"></i> GIỎ HÀNG CỦA BẠN
+			</div>
+
+			<div ng-if="!cart.items.length" class="card-body text-center py-5">
+				<i class="fa-solid fa-heart-crack text-muted mb-3"
+					style="font-size: 3rem;"></i>
+				<h3 class="text-muted fw-normal">Giỏ hàng của bạn đang trống!</h3>
+				<a th:href="@{/}" class="btn btn-outline-primary mt-3">Tiếp tục
+					mua sắm</a>
+			</div>
+
+			<div ng-if="cart.items.length" class="card-body p-0">
+				<table
+					class="table table-hover table-striped table-borderless mb-0 align-middle">
+					<thead>
+						<tr>
+							<th class="text-center">Mã SP</th>
+							<th class="text-center">Ảnh Sản phẩm</th>
+							<th class="text-center">Tên Sản phẩm</th>
+							<th class="text-end">Đơn giá</th>
+							<th class="text-center">Số lượng</th>
+							<th class="text-end">Thành tiền</th>
+							<th></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="item in cart.items">
+							<td class="text-center">{{item.id}}</td>
+							<td class="text-center"><img
+								ng-src="/assets/images/{{item.image}}" alt="{{item.name}}"
+								class="cart-image"></td>
+
+							<td>{{item.name}}</td>
+							<td class="text-end text-danger fw-bold">{{
+								item.price.toLocaleString('vi-VN') }} VND</td>
+
+							<td class="text-center">
+								<div class="quantity-control-flex">
+									<button class="qty-btn-inline"
+										ng-click="item.qty = item.qty > 1 ? item.qty - 1 : 1; cart.saveToLocalStorage()">
+										<i class="fa-solid fa-minus"></i>
+									</button>
+
+									<input type="number" ng-model="item.qty"
+										ng-change="cart.saveToLocalStorage()" min="1"
+										class="qty-input-box">
+
+									<button class="qty-btn-inline"
+										ng-click="item.qty = item.qty + 1; cart.saveToLocalStorage()">
+										<i class="fa-solid fa-plus"></i>
+									</button>
+								</div>
+							</td>
+
+							<td class="text-end text-danger fw-bold">{{
+								cart.amt_of(item).toLocaleString('vi-VN') }} VND</td>
+
+							<td>
+								<button ng-click="cart.remove(item.id)"
+									class="btn btn-sm btn-outline-danger">
+									<i class="fa-solid fa-trash-can"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div ng-if="cart.items.length"
+				class="card-footer d-flex justify-content-between align-items-center p-3">
+
+				<h4 class="mb-0 fw-bold">
+					Tổng cộng: <span class="text-success ms-2"> {{
+						cart.amount.toLocaleString('vi-VN') }} VND </span>
+				</h4>
+
+
+				<div>
+					<button ng-click="cart.clear()" class="btn btn-outline-danger me-2">
+						<i class="fa-solid fa-trash-can me-1"></i> Xóa hết
+					</button>
+					<a th:href="@{/order/checkout}"
+						class="btn btn-primary checkout-btn"> <i
+						class="fa-solid fa-credit-card me-1"></i> THANH TOÁN
+					</a>
+				</div>
+			</div>
+		</div>
+	</main>
+</div>
